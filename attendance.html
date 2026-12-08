@@ -256,6 +256,8 @@
     color:var(--steel-500);
     margin-top:4px;
   }
+.person-pdf-btn{width:100%;margin:10px 0 4px;background:var(--steel-700);border:1px solid var(--steel-600);color:var(--paper);padding:9px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;}
+.person-pdf-btn:hover{filter:brightness(1.15);}
 </style>
 </head>
 <body>
@@ -757,7 +759,8 @@ function groupByName(){
   return groups;
 }
 
-function generateReport(){
+function generateReport(onlyName){
+  if(typeof onlyName !== 'string') onlyName = null;
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF();
   const pageWidth = pdf.internal.pageSize.getWidth();
@@ -767,7 +770,7 @@ function generateReport(){
   const usableWidth = pageWidth - marginLeft - marginRight;
   let y = 20;
 
-  const reportType = document.getElementById('reportTypeSelect').value;
+  const reportType = onlyName ? 'all' : document.getElementById('reportTypeSelect').value;
   const isFiltered = reportType !== 'all';
 
   function newPageIfNeeded(spaceNeeded){
@@ -780,7 +783,7 @@ function generateReport(){
   // Header
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(16);
-  const titleStr = isFiltered ? ('MCIS Attendance Report — ' + reportType) : 'MCIS Attendance Violations Report';
+  const titleStr = onlyName ? ('MCIS Attendance Record — ' + onlyName) : isFiltered ? ('MCIS Attendance Report — ' + reportType) : 'MCIS Attendance Violations Report';
   pdf.text(titleStr, marginLeft, y);
   y += 8;
   pdf.setFont('helvetica', 'normal');
@@ -803,7 +806,7 @@ function generateReport(){
         .slice()
         .sort((a,b)=> new Date(b.date) - new Date(a.date))
     }))
-    .filter(p => p.list.length > 0)
+    .filter(p => p.list.length > 0 && (!onlyName || p.name === onlyName))
     .sort((a,b) => b.list.length - a.list.length);
 
   if(withViolations.length === 0){
@@ -850,6 +853,23 @@ function generateReport(){
       pdf.setDrawColor(230, 230, 230);
       pdf.line(marginLeft, y - 2, pageWidth - marginRight, y - 2);
     });
+  }
+
+  if(onlyName){
+    newPageIfNeeded(40);
+    y += 14;
+    pdf.setDrawColor(120, 120, 120);
+    pdf.setTextColor(90, 90, 90);
+    pdf.setFontSize(9);
+    const half = (usableWidth - 10) / 2;
+    pdf.line(marginLeft, y, marginLeft + half, y);
+    pdf.line(marginLeft + half + 10, y, pageWidth - marginRight, y);
+    y += 5;
+    pdf.text('Supervisor signature / date', marginLeft, y);
+    pdf.text('Employee signature / date', marginLeft + half + 10, y);
+    const slug = onlyName.replace(/[^a-zA-Z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    pdf.save('MCIS-Attendance-' + slug + '-' + new Date().toISOString().slice(0,10) + '.pdf');
+    return;
   }
 
   const typeSlug = isFiltered ? ('-' + reportType.replace(/[^a-zA-Z0-9]+/g, '-').replace(/(^-|-$)/g, '')) : '';
@@ -916,6 +936,7 @@ function render(){
         </div>
         <div class="person-body" id="body-${cssSafe(name)}">
           ${incidentsHtml}
+          ${count ? `<button class="person-pdf-btn" data-name="${escapeHtml(name)}">⬇ Download ${escapeHtml(name)}'s PDF</button>` : ''}
         </div>
       </div>
     `;
@@ -926,6 +947,13 @@ function render(){
       const name = head.dataset.name;
       const body = document.getElementById('body-' + cssSafe(name));
       body.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.person-pdf-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      generateReport(btn.dataset.name);
     });
   });
 
