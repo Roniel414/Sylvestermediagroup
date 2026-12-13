@@ -256,6 +256,7 @@
     color:var(--steel-500);
     margin-top:4px;
   }
+.mcis-logo{display:block;height:44px;width:auto;background:#fff;padding:6px 10px;border-radius:6px;margin-bottom:12px;}
 .person-pdf-btn{width:100%;margin:10px 0 4px;background:var(--steel-700);border:1px solid var(--steel-600);color:var(--paper);padding:9px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;}
 .person-pdf-btn:hover{filter:brightness(1.15);}
 </style>
@@ -263,6 +264,7 @@
 <body>
 <div class="stripe-top"></div>
 <header>
+  <img class="mcis-logo" src="work/mcis-logo.png" alt="MCIS">
   <div class="eyebrow">MCIS · Field Attendance</div>
   <h1>Attendance Log</h1>
   <div class="sub">Track time-sheet errors by name. Flags when it's time for a conversation.</div>
@@ -759,6 +761,9 @@ function groupByName(){
   return groups;
 }
 
+let MCIS_LOGO=null;
+(()=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0);MCIS_LOGO=c.toDataURL('image/png');}catch(e){}};i.src='work/mcis-logo.png';})();
+
 function generateReport(onlyName){
   if(typeof onlyName !== 'string') onlyName = null;
   const { jsPDF } = window.jspdf;
@@ -769,6 +774,7 @@ function generateReport(onlyName){
   const marginRight = 15;
   const usableWidth = pageWidth - marginLeft - marginRight;
   let y = 20;
+  if(MCIS_LOGO){try{pdf.addImage(MCIS_LOGO,'PNG',marginLeft,8,25,12);y=30;}catch(e){}}
 
   const reportType = onlyName ? 'all' : document.getElementById('reportTypeSelect').value;
   const isFiltered = reportType !== 'all';

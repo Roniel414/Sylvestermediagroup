@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCIS material estimating</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A training calculator for estimating raised access floor material and tracking installer production on a data hall. Enter hall size, waste, material on hand, crew size and daily output to see panel, pedestal and stringer counts, shortages, man-hours and days of material left. Works like a field estimating worksheet and production tracker in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#101828,#e8ecf6);--mute:light-dark(#566078,#9aa6c4);--band:#0b1f4b;--hot:#e0115f;--ok:light-dark(#0b7a4b,#4fd19a);--line:light-dark(#d6dbe7,#22325e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.logo{background:#fff;padding:14px 0;border-bottom:1px solid var(--line)}.logo img{display:block;height:56px;width:auto}</style>
+<div class="logo"><div class="wrap"><img src="work/mcis-logo.png" alt="MCIS" width="167" height="80"></div></div>
+
+<style>
+header{background:var(--band);color:#fff;padding:34px 0 30px}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{max-width:62ch;margin:12px 0 0;color:#c9d3ee}
+</style>
+<header><div class="wrap">
+<h1>Material estimating for MCIS</h1>
+<p>As an APM, you need to know how much material the floor takes and spot shortages before they stop production. Change any number below and everything updates.</p>
+</div></header>
+
+<style>
+section{padding:28px 0 8px}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font:700 17px "Red Hat Display",sans-serif;margin:0 0 12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+input{display:block;width:100%;margin-top:4px;font:500 16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+input:focus{outline:3px solid var(--hot);outline-offset:1px}
+.big{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.big b{font:800 clamp(34px,6vw,46px) "Red Hat Display",sans-serif}
+.big span{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td input{margin:0;min-height:40px;padding:6px 8px;text-align:right;max-width:110px;margin-left:auto}
+.short{color:var(--hot);font-weight:700}.good{color:var(--ok);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+</style>
+<section><div class="wrap">
+<h2>RAF material calculator</h2>
+<p class="lede">Practice estimating a rectangular data hall with 2 × 2 ft floor panels and a typical 2 ft bolted-stringer grid. Enter what's on site to see where you're short.</p>
+<div class="grid">
+<div class="card">
+<h3>Data hall</h3>
+<div class="fields">
+<label>Hall length (ft)<input id="len" type="number" min="2" step="2" value="200" inputmode="decimal"></label>
+<label>Hall width (ft)<input id="wid" type="number" min="2" step="2" value="100" inputmode="decimal"></label>
+<label>Panel waste (%)<input id="waste" type="number" min="0" step="1" value="5" inputmode="decimal"></label>
+<label>Pedestal / stringer spare (%)<input id="spare" type="number" min="0" step="1" value="0" inputmode="decimal"></label>
+</div>
+</div>
+<div class="card">
+<div class="big"><b id="area">–</b><span>total floor area</span></div>
+<table class="stack">
+<thead><tr><th>Material</th><th>Needed</th><th>On hand</th><th>Short / over</th></tr></thead>
+<tbody>
+<tr><td>Floor panels (2×2)</td><td id="nPan"></td><td><input id="hPan" type="number" min="0" value="4800" inputmode="numeric" aria-label="Panels on hand"></td><td id="dPan"></td></tr>
+<tr><td>Pedestals</td><td id="nPed"></td><td><input id="hPed" type="number" min="0" value="5200" inputmode="numeric" aria-label="Pedestals on hand"></td><td id="dPed"></td></tr>
+<tr><td>Stringers (2 ft)</td><td id="nStr"></td><td><input id="hStr" type="number" min="0" value="9800" inputmode="numeric" aria-label="Stringers on hand"></td><td id="dStr"></td></tr>
+</tbody>
+</table>
+<p class="note">Preliminary theoretical quantities only. Excludes columns, special supports, equipment openings, alternate stringer lengths and project-specific attic stock. On-hand counts are sample numbers.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:800 30px "Red Hat Display",sans-serif;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.alert{margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--band);color:#fff}
+.alert.bad{background:var(--hot)}
+.alert strong{font:700 19px "Red Hat Display",sans-serif;display:block;margin-bottom:4px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.bad{background:var(--hot)}
+</style>
+<section><div class="wrap">
+<h2>Manpower and production</h2>
+<p class="lede">MCIS daily production tracker. Uses today's output to forecast the finish and tells you whether panels on hand will last that long.</p>
+<div class="grid">
+<div class="card">
+<h3>Today's crew</h3>
+<div class="fields">
+<label>Number of installers<input id="crew" type="number" min="0" value="12" inputmode="numeric"></label>
+<label>Hours per installer<input id="hrs" type="number" min="0" step="0.5" value="10" inputmode="decimal"></label>
+<label>Daily installed (SF)<input id="daily" type="number" min="0" value="1800" inputmode="numeric"></label>
+<label>Remaining (SF)<input id="remain" type="number" min="0" value="20000" inputmode="numeric"></label>
+<label>Supplier lead time (workdays)<input id="lead" type="number" min="0" value="5" inputmode="numeric"></label>
+</div>
+</div>
+<div>
+<div class="kpis">
+<div class="kpi"><b id="mh">–</b><span>Total man-hours</span></div>
+<div class="kpi"><b id="sfmh">–</b><span>SF per man-hour</span></div>
+<div class="kpi"><b id="per">–</b><span>SF per installer</span></div>
+<div class="kpi"><b id="days">–</b><span>Workdays remaining</span></div>
+</div>
+<div class="alert" id="alert"><strong id="aT"></strong><span id="aB"></span>
+<div class="bar"><i id="bar"></i></div></div>
+</div>
+</div>
+<p class="note">Example figures for training, not actual MCIS production rates. Forecast assumes the same daily productivity continues and panels are used at 1 per 4 SF plus waste.</p>
+</div></section>
+
+<style>
+footer{padding:20px 0 36px;font-size:13px;color:var(--mute)}
+button{font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot)}
+</style>
+<footer><div class="wrap">
+<button id="reset" type="button">Reset to example</button>
+<p>Pedestals sit at every 2 ft grid intersection; stringers run one per 2 ft grid segment in both directions.</p>
+<p>Built by Sylvester Media Group</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ids=['len','wid','waste','spare','hPan','hPed','hStr','crew','hrs','daily','remain','lead'];
+const defs={};ids.forEach(i=>defs[i]=$(i).value);
+const num=i=>Math.max(0,parseFloat($(i).value)||0);
+const f=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const KEY='mcis-raf-v1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+
+function diff(el,need,have){
+  const d=have-need;
+  el.textContent=d<0?'Short '+f(-d):'+'+f(d);
+  el.className=d<0?'short':'good';
+}
+function calc(){
+  const L=num('len'),W=num('wid'),cx=Math.ceil(L/2),cy=Math.ceil(W/2);
+  const area=L*W,w=1+num('waste')/100,sp=1+num('spare')/100;
+  const pan=Math.ceil(cx*cy*w);
+  const ped=Math.ceil((cx+1)*(cy+1)*sp);
+  const str=Math.ceil((cx*(cy+1)+cy*(cx+1))*sp);
+  $('area').textContent=f(area)+' SF';
+  $('nPan').textContent=f(pan);$('nPed').textContent=f(ped);$('nStr').textContent=f(str);
+  diff($('dPan'),pan,num('hPan'));diff($('dPed'),ped,num('hPed'));diff($('dStr'),str,num('hStr'));
+
+  const crew=num('crew'),hrs=num('hrs'),daily=num('daily'),rem=num('remain'),lead=num('lead');
+  const mh=crew*hrs;
+  $('mh').textContent=f(mh);
+  $('sfmh').textContent=mh?f(daily/mh,2):'–';
+  $('per').textContent=crew?f(daily/crew,1):'–';
+  const days=daily?Math.ceil(rem/daily):0;
+  $('days').textContent=daily?f(days):'–';
+
+  const panDay=daily/4*w, have=num('hPan'), need=Math.ceil(rem/4*w);
+  const run=panDay?have/panDay:0;
+  const al=$('alert'),bar=$('bar');
+  if(!daily){al.className='alert';$('aT').textContent='Enter daily installed SF';$('aB').textContent='The forecast needs a production number.';bar.style.width='0';return save();}
+  const pct=Math.min(100,need?have/need*100:100);
+  bar.style.width=pct+'%';
+  if(have>=need){
+    al.className='alert';bar.className='';
+    $('aT').textContent='Panels cover the rest of the floor';
+    $('aB').textContent=f(have)+' on hand vs '+f(need)+' needed for '+f(rem)+' SF. About '+f(run,1)+' workdays of panels at today’s pace.';
+  }else{
+    const orderBy=Math.floor(run-lead);
+    al.className='alert bad';bar.className='bad';
+    $('aT').textContent='Panels run out around day '+f(Math.floor(run)+1)+' of '+f(days);
+    $('aB').textContent='Short '+f(need-have)+' panels. '+(orderBy>0?'With a '+f(lead)+'-day lead time, order by workday '+f(orderBy)+'.':'Lead time is longer than the panels will last. Order today and re-sequence work.');
+  }
+  save();
+}
+function save(){try{const s={};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+ids.forEach(i=>$(i).addEventListener('input',calc));
+$('reset').addEventListener('click',()=>{ids.forEach(i=>$(i).value=defs[i]);calc()});
+calc();
+}
+</script>
+</body>
+</html>
