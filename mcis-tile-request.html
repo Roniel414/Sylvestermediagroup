@@ -55,7 +55,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 <body>
 <header><div class="wrap">
 <h1>Raised Floor Tile Removal Request</h1>
-<p>Outside contractors need written MCIS approval before lifting, moving or removing any raised floor tile. Submit this at least 1 workday before the work. No tiles get pulled until MCIS approves.</p>
+<p>Outside contractors need written approval from the approving contractor before any raised floor tile is lifted, moved or removed. Submit this at least 1 workday before the work. No tiles get pulled until it is approved.</p>
 <div class="ver">MCIS form, version 1.0 · December 2026</div>
 </div></header>
 
@@ -65,8 +65,9 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 <section>
 <h2>Send to</h2>
 <div class="g">
-<label class="req">MCIS contact name<input name="MCIS contact" required placeholder="The MCIS person approving this"></label>
-<label class="req">MCIS contact email<input name="MCIS contact email" id="to" type="email" required inputmode="email" autocomplete="off"></label>
+<label class="req">Approver name<input name="Approver" required placeholder="The contractor approving this"></label>
+<label class="req">Approver company<input name="Approver company" required></label>
+<label class="req">Approver email<input name="Approver email" id="to" type="email" required inputmode="email" autocomplete="off"></label>
 </div>
 <p class="note">When you tap Email, your own email app opens with the request addressed to this person, and you're copied.</p>
 </section>
@@ -99,7 +100,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 <label>Relocated to a new position?<input name="Relocation" placeholder="No, or where"></label>
 <label>Live equipment, cable or piping under the tiles?<input name="Under-floor conditions" placeholder="No, or describe"></label>
 </div>
-<p class="note">Email a floor plan or Bluebeam markup showing the tiles to your MCIS contact, with this request.</p>
+<p class="note">Email a floor plan or Bluebeam markup showing the tiles to the approver, with this request.</p>
 </section>
 
 <section>
@@ -123,7 +124,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 <section>
 <h2>5. Contractor acknowledgment</h2>
 <div class="terms"><strong>Damage responsibility:</strong> The requesting contractor pays to repair or replace any floor tile damaged during this work, unless MCIS caused the damage.</div>
-<label class="chk"><input type="checkbox" name="Acknowledgment" value="Agreed" required><span>I confirm the information above is accurate, my crew will follow Section 4 and any conditions MCIS adds, and I accept the damage responsibility above.</span></label>
+<label class="chk"><input type="checkbox" name="Acknowledgment" value="Agreed" required><span>I confirm the information above is accurate, my crew will follow Section 4 and any conditions the approver adds, and I accept the damage responsibility above.</span></label>
 <div class="g" style="margin-top:12px">
 <label class="req">Printed name (typed signature)<input name="Signature name" required></label>
 <label class="req">Title<input name="Signer title" required></label>
@@ -132,7 +133,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 </section>
 
 <section class="mcis printonly">
-<h2>6. MCIS review and approval (MCIS use only)</h2>
+<h2>6. Review and approval (approving contractor)</h2>
 <table>
 <tr><td>Decision (approved / approved with conditions / denied)</td><td></td></tr>
 <tr><td>Conditions or limits</td><td></td></tr>
@@ -149,7 +150,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 <tr><td>All tiles back in original or approved location</td><td>☐</td></tr>
 <tr><td>Tiles flat and level, no rocking, gaps or lips</td><td>☐</td></tr>
 <tr><td>Perforated tiles back in original positions</td><td>☐</td></tr>
-<tr><td>After photos sent to MCIS</td><td>☐</td></tr>
+<tr><td>After photos sent to the approver</td><td>☐</td></tr>
 <tr><td>Barricades removed and area cleaned</td><td>☐</td></tr>
 <tr><td>New damage found (describe)</td><td></td></tr>
 <tr><td>Date and time reinstalled</td><td></td></tr>
@@ -161,7 +162,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 
 <div id="msg" role="status"></div>
 <div class="btns">
-<button type="submit" class="go" id="send">Email request to MCIS</button>
+<button type="submit" class="go" id="send">Email request for approval</button>
 <button type="button" class="alt" id="print">Print / save PDF</button>
 </div>
 </form>
@@ -171,14 +172,14 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 <script>
 {
 const items=[
- 'Before photos of the tiles and surrounding floor will be taken and sent to MCIS',
+ 'Before photos of the tiles and surrounding floor will be taken and sent to the approver',
  'Existing damage will be noted on this form before any tile is lifted',
  'Only a proper tile lifter (suction cup) will be used. No screwdrivers, pry bars or hands on the tile edge',
  'Open floor will be barricaded and marked at all times. No open tile is left unattended',
  'Removed tiles will be stored flat, out of walkways, with their location noted',
  'Pedestals and stringers will not be removed, adjusted or cut by the contractor. MCIS handles any change to the understructure',
- 'No tile will be cut, drilled or modified without MCIS approval',
- 'Any damage during the work will be reported to MCIS the same day',
+ 'No tile will be cut, drilled or modified without written approval',
+ 'Any damage during the work will be reported to the approver and MCIS the same day',
  'All site safety rules and GC permit requirements will be followed'
 ];
 document.getElementById('safety').innerHTML=items.map((t,i)=>
@@ -198,7 +199,7 @@ f.addEventListener('submit',e=>{
   msg.className='err';msg.textContent='Please complete every required field and checkbox before submitting.';
   bad.focus();bad.scrollIntoView({block:'center'});return;
  }
- const to=f['MCIS contact email'].value.trim();
+ const to=f['Approver email'].value.trim();
  const subj='Tile Removal Request: '+f['Company'].value+' / '+f['Grid lines'].value;
  const lines=['MCIS RAISED FLOOR TILE REMOVAL REQUEST (form v1.0)',''];
  let sec='';
@@ -209,7 +210,7 @@ f.addEventListener('submit',e=>{
   if(el.type==='checkbox'){lines.push('[X] '+el.nextElementSibling.textContent);continue;}
   lines.push(el.name+': '+(el.value||'-'));
  }
- lines.push('','Damage responsibility: The requesting contractor pays to repair or replace any floor tile damaged during this work, unless MCIS caused the damage.','','No tiles may be lifted until MCIS approves this request.');
+ lines.push('','Damage responsibility: The requesting contractor pays to repair or replace any floor tile damaged during this work, unless MCIS caused the damage.','','No tiles may be lifted until this request is approved in writing.');
  const body=lines.join('\n');
  window.location.href='mailto:'+encodeURIComponent(to)+'?cc='+encodeURIComponent(f['email'].value)+'&subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
  msg.className='ok';
