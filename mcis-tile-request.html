@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCIS Raised Floor Tile Removal Request</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--band:#0b1f4b;--hot:#e0115f;--bg:#eef1f7;--ink:#101828;--mute:#566078;--line:#d6dbe7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:var(--band);color:#fff;padding:28px 0 24px}
+header h1{font-size:clamp(26px,5vw,40px)}
+header p{margin:8px 0 0;color:#c9d3ee;max-width:64ch}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.ver{font-size:13px;color:#9fb0dc;margin-top:6px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+h2{font-size:20px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px "Red Hat Text",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--hot);outline-offset:1px}
+.req::after{content:" *";color:var(--hot)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px}
+.chk:last-child{border:0}
+.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--band)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.terms{background:#fff3f7;border-left:4px solid var(--hot);padding:12px 14px;border-radius:6px;margin:0 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button{font:700 16px "Red Hat Text",sans-serif;min-height:48px;padding:0 22px;border-radius:8px;border:0;cursor:pointer}
+.go{background:var(--hot);color:#fff}
+.alt{background:#fff;color:var(--band);border:2px solid var(--band)}
+#msg{display:none;padding:14px 16px;border-radius:10px;margin:12px 0;font-weight:500}
+#msg.ok{display:block;background:#e3f6ec;color:#0b5e3a}
+#msg.err{display:block;background:#fde3ec;color:#8a0b39}
+.mcis table{width:100%;border-collapse:collapse;font-size:14px}
+.mcis td{border:1px solid var(--line);padding:10px;height:38px}
+.mcis td:first-child{width:45%;color:var(--mute)}
+.printonly{display:none}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
+@media print{
+ body{background:#fff;font-size:12px}
+ header{background:#fff;color:#000;padding:0 0 8px;border-bottom:2px solid #000}
+ header p,.ver{color:#333}
+ section{border:1px solid #999;padding:10px;margin:8px 0;break-inside:avoid}
+ .btns,#msg,.noprint{display:none!important}
+ .printonly{display:block}
+ input,select,textarea{border:0;border-bottom:1px solid #999;border-radius:0;padding:2px 0;min-height:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Raised Floor Tile Removal Request</h1>
+<p>Outside contractors need written MCIS approval before lifting, moving or removing any raised floor tile. Submit this at least 1 workday before the work. No tiles get pulled until MCIS approves.</p>
+<div class="ver">MCIS form, version 1.0 · December 2026</div>
+</div></header>
+
+<main class="wrap">
+<form id="f" novalidate>
+<input type="hidden" name="_subject" value="MCIS Tile Removal Request">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+<section>
+<h2>1. Requesting contractor</h2>
+<div class="g">
+<label class="req">Date submitted<input name="Date submitted" type="date" required></label>
+<label class="req">Project / site<input name="Project / site" required></label>
+<label class="req">Company name<input name="Company" required></label>
+<label>Trade / scope<input name="Trade" placeholder="Electrical, low voltage, mechanical…"></label>
+<label class="req">Requested by<input name="Requested by" required autocomplete="name"></label>
+<label class="req">Phone<input name="Phone" type="tel" required autocomplete="tel"></label>
+<label class="req">Email<input name="email" type="email" required autocomplete="email"></label>
+<label class="req">On-site foreman<input name="Foreman" required></label>
+<label>Foreman phone<input name="Foreman phone" type="tel"></label>
+<label>GC / owner work order or ticket no.<input name="Work order no."></label>
+</div>
+</section>
+
+<section>
+<h2>2. Tile location and quantity</h2>
+<div class="g">
+<label class="req">Building / data hall<input name="Building / data hall" required></label>
+<label>Room or area<input name="Room / area"></label>
+<label class="req">Grid lines / column line<input name="Grid lines" required placeholder="e.g. C-4 to C-7"></label>
+<label class="req">Number of tiles to lift<input name="Number of tiles" type="number" min="1" required inputmode="numeric"></label>
+<label>Tile type<select name="Tile type"><option>Solid</option><option>Perforated</option><option>Grommet</option><option>Cut</option><option>Mixed</option></select></label>
+<label>Will any tiles be cut or modified?<select name="Cut or modified"><option>No</option><option>Yes</option></select></label>
+<label>Relocated to a new position?<input name="Relocation" placeholder="No, or where"></label>
+<label>Live equipment, cable or piping under the tiles?<input name="Under-floor conditions" placeholder="No, or describe"></label>
+</div>
+<p class="note">Email a floor plan or Bluebeam markup showing the tiles to your MCIS contact, with this request.</p>
+</section>
+
+<section>
+<h2>3. Work description and schedule</h2>
+<label class="req">Describe the work under the floor and why the tiles have to come up<textarea name="Work description" required></textarea></label>
+<div class="g" style="margin-top:12px">
+<label class="req">Requested start<input name="Start" type="datetime-local" required></label>
+<label class="req">Tiles reinstalled by<input name="Reinstalled by" type="datetime-local" required></label>
+<label>Tiles open overnight or across shifts?<select name="Open overnight"><option>No</option><option>Yes</option></select></label>
+<label>Crew size<input name="Crew size" type="number" min="1" inputmode="numeric"></label>
+</div>
+</section>
+
+<section>
+<h2>4. Safety and floor protection</h2>
+<p class="note" style="margin:0 0 6px">Confirm each item. All are required.</p>
+<div id="safety"></div>
+<label style="margin-top:12px">Existing damage noted before work (tile location and description)<textarea name="Existing damage" placeholder="None, or list each tile and the damage"></textarea></label>
+</section>
+
+<section>
+<h2>5. Contractor acknowledgment</h2>
+<div class="terms"><strong>Damage responsibility:</strong> The requesting contractor pays to repair or replace any floor tile damaged during this work, unless MCIS caused the damage.</div>
+<label class="chk"><input type="checkbox" name="Acknowledgment" value="Agreed" required><span>I confirm the information above is accurate, my crew will follow Section 4 and any conditions MCIS adds, and I accept the damage responsibility above.</span></label>
+<div class="g" style="margin-top:12px">
+<label class="req">Printed name (typed signature)<input name="Signature name" required></label>
+<label class="req">Title<input name="Signer title" required></label>
+<label class="req">Date<input name="Signature date" type="date" required></label>
+</div>
+</section>
+
+<section class="mcis printonly">
+<h2>6. MCIS review and approval (MCIS use only)</h2>
+<table>
+<tr><td>Decision (approved / approved with conditions / denied)</td><td></td></tr>
+<tr><td>Conditions or limits</td><td></td></tr>
+<tr><td>Reason if denied</td><td></td></tr>
+<tr><td>Reviewed by (name and title)</td><td></td></tr>
+<tr><td>Signature</td><td></td></tr>
+<tr><td>Date</td><td></td></tr>
+</table>
+</section>
+
+<section class="mcis printonly">
+<h2>7. Reinstallation and close-out</h2>
+<table>
+<tr><td>All tiles back in original or approved location</td><td>☐</td></tr>
+<tr><td>Tiles flat and level, no rocking, gaps or lips</td><td>☐</td></tr>
+<tr><td>Perforated tiles back in original positions</td><td>☐</td></tr>
+<tr><td>After photos sent to MCIS</td><td>☐</td></tr>
+<tr><td>Barricades removed and area cleaned</td><td>☐</td></tr>
+<tr><td>New damage found (describe)</td><td></td></tr>
+<tr><td>Date and time reinstalled</td><td></td></tr>
+<tr><td>Contractor name and signature</td><td></td></tr>
+<tr><td>MCIS inspector name and signature</td><td></td></tr>
+<tr><td>Date closed</td><td></td></tr>
+</table>
+</section>
+
+<div id="msg" role="status"></div>
+<div class="btns">
+<button type="submit" class="go" id="send">Submit request to MCIS</button>
+<button type="button" class="alt" id="print">Print / save PDF</button>
+</div>
+</form>
+</main>
+<footer>Built by Sylvester Media Group</footer>
+
+<script>
+{
+const items=[
+ 'Before photos of the tiles and surrounding floor will be taken and sent to MCIS',
+ 'Existing damage will be noted on this form before any tile is lifted',
+ 'Only a proper tile lifter (suction cup) will be used. No screwdrivers, pry bars or hands on the tile edge',
+ 'Open floor will be barricaded and marked at all times. No open tile is left unattended',
+ 'Removed tiles will be stored flat, out of walkways, with their location noted',
+ 'Pedestals and stringers will not be removed, adjusted or cut by the contractor. MCIS handles any change to the understructure',
+ 'No tile will be cut, drilled or modified without MCIS approval',
+ 'Any damage during the work will be reported to MCIS the same day',
+ 'All site safety rules and GC permit requirements will be followed'
+];
+document.getElementById('safety').innerHTML=items.map((t,i)=>
+ '<label class="chk"><input type="checkbox" required name="Safety '+(i+1)+'" value="Confirmed"><span>'+t+'</span></label>').join('');
+
+const f=document.getElementById('f'),msg=document.getElementById('msg'),send=document.getElementById('send');
+const today=new Date(),pad=n=>String(n).padStart(2,'0');
+const ds=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+f['Date submitted'].value=ds;f['Signature date'].value=ds;
+
+document.getElementById('print').addEventListener('click',()=>window.print());
+
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!f.checkValidity()){
+  const bad=f.querySelector(':invalid');
+  msg.className='err';msg.textContent='Please complete every required field and checkbox before submitting.';
+  bad.focus();bad.scrollIntoView({block:'center'});return;
+ }
+ send.disabled=true;send.textContent='Sending…';
+ try{
+  const r=await fetch('https://formspree.io/f/xjgnbden',{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+  if(!r.ok)throw 0;
+  msg.className='ok';
+  msg.textContent='Request sent to MCIS. Do not lift any tiles until MCIS approves it. Tap "Print / save PDF" to keep a copy.';
+  send.textContent='Sent';
+ }catch(_){
+  msg.className='err';msg.textContent='It did not send. Check your signal and try again, or print it and hand it to your MCIS contact.';
+  send.disabled=false;send.textContent='Submit request to MCIS';
+ }
+ msg.scrollIntoView({block:'center'});
+});
+}
+</script>
+</body>
+</html>
