@@ -61,8 +61,16 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 
 <main class="wrap">
 <form id="f" novalidate>
-<input type="hidden" name="_subject" value="MCIS Tile Removal Request">
-<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+<section>
+<h2>Send to</h2>
+<div class="g">
+<label class="req">MCIS contact name<input name="MCIS contact" required placeholder="The MCIS person approving this"></label>
+<label class="req">MCIS contact email<input name="MCIS contact email" id="to" type="email" required inputmode="email" autocomplete="off"></label>
+</div>
+<p class="note">The request goes straight to this MCIS email. You'll get a copy at the email you enter below.</p>
+</section>
 
 <section>
 <h2>1. Requesting contractor</h2>
@@ -193,10 +201,19 @@ f.addEventListener('submit',async e=>{
  }
  send.disabled=true;send.textContent='Sending…';
  try{
-  const r=await fetch('https://formspree.io/f/xjgnbden',{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-  if(!r.ok)throw 0;
+  const to=f['MCIS contact email'].value.trim();
+  const fd=new FormData(f);
+  fd.delete('_gotcha');
+  fd.set('_subject','Tile Removal Request: '+f['Company'].value+' / '+f['Grid lines'].value);
+  fd.set('_replyto',f['email'].value);
+  fd.set('_cc',f['email'].value);
+  fd.set('_template','table');
+  fd.set('_captcha','false');
+  const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw 0;
   msg.className='ok';
-  msg.textContent='Request sent to MCIS. Do not lift any tiles until MCIS approves it. Tap "Print / save PDF" to keep a copy.';
+  msg.textContent='Request sent to '+to+'. Do not lift any tiles until MCIS approves it. Tap "Print / save PDF" to keep a copy.';
   send.textContent='Sent';
  }catch(_){
   msg.className='err';msg.textContent='It did not send. Check your signal and try again, or print it and hand it to your MCIS contact.';
