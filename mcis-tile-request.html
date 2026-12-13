@@ -11,6 +11,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif}
 h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.logo{background:#fff;padding:14px 0;border-bottom:1px solid var(--line)}
+.logo img{display:block;height:56px;width:auto}
 header{background:var(--band);color:#fff;padding:28px 0 24px}
 header h1{font-size:clamp(26px,5vw,40px)}
 header p{margin:8px 0 0;color:#c9d3ee;max-width:64ch}
@@ -43,6 +45,7 @@ button{font:700 16px "Red Hat Text",sans-serif;min-height:48px;padding:0 22px;bo
 footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 @media print{
  body{background:#fff;font-size:12px}
+ .logo{padding:0 0 6px;border:0}
  header{background:#fff;color:#000;padding:0 0 8px;border-bottom:2px solid #000}
  header p,.ver{color:#333}
  section{border:1px solid #999;padding:10px;margin:8px 0;break-inside:avoid}
@@ -53,6 +56,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:10px 0 32px}
 </style>
 </head>
 <body>
+<div class="logo"><div class="wrap"><img src="work/mcis-logo.png" alt="MCIS" width="167" height="80"></div></div>
 <header><div class="wrap">
 <h1>Raised Floor Tile Removal Request</h1>
 <p>Outside contractors need written approval from the approving contractor before any raised floor tile is lifted, moved or removed. Submit this at least 1 workday before the work. No tiles get pulled until it is approved.</p>
