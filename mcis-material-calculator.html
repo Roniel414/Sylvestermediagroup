@@ -29,7 +29,7 @@ header p{max-width:62ch;margin:12px 0 0;color:#c9d3ee}
 </style>
 <header><div class="wrap">
 <h1>Material estimating for MCIS</h1>
-<p>As an APM, you need to know how much material the floor takes and spot shortages before they stop production. Change any number below and everything updates.</p>
+<p>As an APM, you need to know how much material the floor and ceiling grid take and spot shortages before they stop production. Change any number below and everything updates.</p>
 </div></header>
 
 <style>
@@ -51,11 +51,19 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{font-size:13px;color:var(--mute);font-weight:500}
-td input{margin:0;min-height:40px;padding:6px 8px;text-align:right;max-width:110px;margin-left:auto}
+td input{margin:0;min-height:40px;padding:6px;text-align:right;width:84px;min-width:84px;margin-left:auto}
 .short{color:var(--hot);font-weight:700}.good{color:var(--ok);font-weight:700}
 .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 </style>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{flex:1;min-height:48px;border:2px solid var(--band);background:var(--panel);color:var(--band);border-radius:8px;font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+:root[data-theme=dark] .tabs button{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--band);color:#fff}
+</style>
 <section><div class="wrap">
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tRaf" aria-selected="true">Raised Access Floor (RAF)</button><button type="button" role="tab" id="tScg" aria-selected="false">Structural Ceiling Grid (SCG)</button></div>
+<div id="pRaf">
 <h2>RAF material calculator</h2>
 <p class="lede">Practice estimating a rectangular data hall with 2 × 2 ft floor panels and a typical 2 ft bolted-stringer grid. Enter what's on site to see where you're short.</p>
 <div class="grid">
@@ -81,6 +89,41 @@ td input{margin:0;min-height:40px;padding:6px 8px;text-align:right;max-width:110
 <p class="note">Preliminary theoretical quantities only. Excludes columns, special supports, equipment openings, alternate stringer lengths and project-specific attic stock. On-hand counts are sample numbers.</p>
 </div>
 </div>
+</div>
+<div id="pScg" hidden>
+<h2>SCG material calculator</h2>
+<p class="lede">Practice estimating a structural ceiling grid over a rectangular room. Set the spacings and stock length from your approved drawings; the defaults are examples only.</p>
+<div class="grid">
+<div class="card">
+<h3>Room and grid layout</h3>
+<div class="fields">
+<label>Room length (ft)<input id="sLen" type="number" min="1" value="200" inputmode="decimal"></label>
+<label>Room width (ft)<input id="sWid" type="number" min="1" value="100" inputmode="decimal"></label>
+<label>Main runner spacing (ft)<input id="sMs" type="number" min="1" step="0.5" value="4" inputmode="decimal"></label>
+<label>Cross member spacing (ft)<input id="sCs" type="number" min="1" step="0.5" value="2" inputmode="decimal"></label>
+<label>Main runner stock length (ft)<input id="sStock" type="number" min="1" value="10" inputmode="decimal"></label>
+<label>Hanger spacing along mains (ft)<input id="sHs" type="number" min="1" step="0.5" value="4" inputmode="decimal"></label>
+<label>Threaded rod drop per hanger (ft)<input id="sDrop" type="number" min="0" step="0.5" value="6" inputmode="decimal"></label>
+<label>Waste (%)<input id="sWaste" type="number" min="0" step="1" value="5" inputmode="decimal"></label>
+</div>
+</div>
+<div class="card">
+<div class="big"><b id="sArea">–</b><span>total ceiling area</span></div>
+<table class="stack">
+<thead><tr><th>Material</th><th>Needed</th><th>On hand</th><th>Short / over</th></tr></thead>
+<tbody>
+<tr><td>Main runners (stock pcs)</td><td id="nMain"></td><td><input id="hMain" type="number" min="0" value="520" inputmode="numeric" aria-label="Main runners on hand"></td><td id="dMain"></td></tr>
+<tr><td>Cross members (pcs)</td><td id="nCross"></td><td><input id="hCross" type="number" min="0" value="2700" inputmode="numeric" aria-label="Cross members on hand"></td><td id="dCross"></td></tr>
+<tr><td>Hangers (ea)</td><td id="nHang"></td><td><input id="hHang" type="number" min="0" value="1300" inputmode="numeric" aria-label="Hangers on hand"></td><td id="dHang"></td></tr>
+<tr><td>Threaded rod (LF)</td><td id="nRod"></td><td></td><td></td></tr>
+<tr><td>Main runner splices (ea)</td><td id="nSpl"></td><td></td><td></td></tr>
+<tr><td>Cross member connectors (ea)</td><td id="nCon"></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="note">Preliminary theoretical quantities only. Hanger spacing, rod size and all connections must follow the engineered drawings; this is not structural guidance. Excludes perimeter angle, seismic bracing, equipment supports, openings and obstructions. On-hand counts are sample numbers.</p>
+</div>
+</div>
+</div>
 </div></section>
 
 <style>
@@ -97,7 +140,7 @@ td input{margin:0;min-height:40px;padding:6px 8px;text-align:right;max-width:110
 </style>
 <section><div class="wrap">
 <h2>Manpower and production</h2>
-<p class="lede">MCIS daily production tracker. Uses today's output to forecast the finish and tells you whether panels on hand will last that long.</p>
+<p class="lede">MCIS daily production tracker. Uses today's output to forecast the finish and tells you whether the key material on hand (panels for RAF, main runners for SCG) will last that long.</p>
 <div class="grid">
 <div class="card">
 <h3>Today's crew</h3>
@@ -120,7 +163,7 @@ td input{margin:0;min-height:40px;padding:6px 8px;text-align:right;max-width:110
 <div class="bar"><i id="bar"></i></div></div>
 </div>
 </div>
-<p class="note">Example figures for training, not actual MCIS production rates. Forecast assumes the same daily productivity continues and panels are used at 1 per 4 SF plus waste.</p>
+<p class="note">Example figures for training, not actual MCIS production rates. Forecast assumes the same daily productivity continues and key material is used at the rate the calculator above works out per SF.</p>
 </div></section>
 
 <style>
@@ -130,19 +173,22 @@ button:focus-visible{outline:3px solid var(--hot)}
 </style>
 <footer><div class="wrap">
 <button id="reset" type="button">Reset to example</button>
-<p>Pedestals sit at every 2 ft grid intersection; stringers run one per 2 ft grid segment in both directions.</p>
+<p>RAF: pedestals sit at every 2 ft grid intersection; stringers run one per 2 ft grid segment in both directions. SCG: main runners run the room length at the main spacing; cross members span between mains at the cross spacing; hangers run along each main at the hanger spacing.</p>
 <p>Built by Sylvester Media Group</p>
 </div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const ids=['len','wid','waste','spare','hPan','hPed','hStr','crew','hrs','daily','remain','lead'];
+const ids=['len','wid','waste','spare','hPan','hPed','hStr','sLen','sWid','sMs','sCs','sStock','sHs','sDrop','sWaste','hMain','hCross','hHang','crew','hrs','daily','remain','lead'];
 const defs={};ids.forEach(i=>defs[i]=$(i).value);
 const num=i=>Math.max(0,parseFloat($(i).value)||0);
 const f=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const KEY='mcis-raf-v1';
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+let trade='raf';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});if(s.trade==='scg')trade='scg'}catch(e){}
+function setTab(t){trade=t;$('tRaf').setAttribute('aria-selected',String(t==='raf'));$('tScg').setAttribute('aria-selected',String(t==='scg'));$('pRaf').hidden=t!=='raf';$('pScg').hidden=t!=='scg';calc()}
+$('tRaf').addEventListener('click',()=>setTab('raf'));$('tScg').addEventListener('click',()=>setTab('scg'));
 
 function diff(el,need,have){
   const d=have-need;
@@ -159,6 +205,22 @@ function calc(){
   $('nPan').textContent=f(pan);$('nPed').textContent=f(ped);$('nStr').textContent=f(str);
   diff($('dPan'),pan,num('hPan'));diff($('dPed'),ped,num('hPed'));diff($('dStr'),str,num('hStr'));
 
+  const sL=num('sLen'),sW=num('sWid'),ms=num('sMs')||1,cs=num('sCs')||1,stock=num('sStock')||1,hs=num('sHs')||1,sw=1+num('sWaste')/100;
+  const sArea=sL*sW,mains=Math.floor(sW/ms)+1,mainLF=mains*sL;
+  const mainPcs=Math.ceil(mainLF*sw/stock);
+  const splices=mains*Math.max(0,Math.ceil(sL/stock)-1);
+  const crossLines=Math.floor(sL/cs)+1,bays=Math.max(0,mains-1);
+  const crossPcs=Math.ceil(crossLines*bays*sw);
+  const cons=crossLines*bays*2;
+  const hangers=mains*(Math.floor(sL/hs)+1);
+  const rod=Math.ceil(hangers*num('sDrop'));
+  $('sArea').textContent=f(sArea)+' SF';
+  $('nMain').textContent=f(mainPcs);$('nCross').textContent=f(crossPcs);$('nHang').textContent=f(hangers);
+  $('nRod').textContent=f(rod);$('nSpl').textContent=f(splices);$('nCon').textContent=f(cons);
+  diff($('dMain'),mainPcs,num('hMain'));diff($('dCross'),crossPcs,num('hCross'));diff($('dHang'),hangers,num('hHang'));
+
+  const key=trade==='raf'?{n:'panels',N:'Panels',have:num('hPan'),per:w/4,what:'floor'}:{n:'main runners',N:'Main runners',have:num('hMain'),per:sArea?mainPcs/sArea:0,what:'ceiling'};
+
   const crew=num('crew'),hrs=num('hrs'),daily=num('daily'),rem=num('remain'),lead=num('lead');
   const mh=crew*hrs;
   $('mh').textContent=f(mh);
@@ -167,7 +229,7 @@ function calc(){
   const days=daily?Math.ceil(rem/daily):0;
   $('days').textContent=daily?f(days):'–';
 
-  const panDay=daily/4*w, have=num('hPan'), need=Math.ceil(rem/4*w);
+  const panDay=daily*key.per, have=key.have, need=Math.ceil(rem*key.per);
   const run=panDay?have/panDay:0;
   const al=$('alert'),bar=$('bar');
   if(!daily){al.className='alert';$('aT').textContent='Enter daily installed SF';$('aB').textContent='The forecast needs a production number.';bar.style.width='0';return save();}
@@ -175,20 +237,20 @@ function calc(){
   bar.style.width=pct+'%';
   if(have>=need){
     al.className='alert';bar.className='';
-    $('aT').textContent='Panels cover the rest of the floor';
-    $('aB').textContent=f(have)+' on hand vs '+f(need)+' needed for '+f(rem)+' SF. About '+f(run,1)+' workdays of panels at today’s pace.';
+    $('aT').textContent=key.N+' cover the rest of the '+key.what;
+    $('aB').textContent=f(have)+' on hand vs '+f(need)+' needed for '+f(rem)+' SF. About '+f(run,1)+' workdays of '+key.n+' at today’s pace.';
   }else{
     const orderBy=Math.floor(run-lead);
     al.className='alert bad';bar.className='bad';
-    $('aT').textContent='Panels run out around day '+f(Math.floor(run)+1)+' of '+f(days);
-    $('aB').textContent='Short '+f(need-have)+' panels. '+(orderBy>0?'With a '+f(lead)+'-day lead time, order by workday '+f(orderBy)+'.':'Lead time is longer than the panels will last. Order today and re-sequence work.');
+    $('aT').textContent=key.N+' run out around day '+f(Math.floor(run)+1)+' of '+f(days);
+    $('aB').textContent='Short '+f(need-have)+' '+key.n+'. '+(orderBy>0?'With a '+f(lead)+'-day lead time, order by workday '+f(orderBy)+'.':'Lead time is longer than the '+key.n+' will last. Order today and re-sequence work.');
   }
   save();
 }
-function save(){try{const s={};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function save(){try{const s={trade};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 ids.forEach(i=>$(i).addEventListener('input',calc));
 $('reset').addEventListener('click',()=>{ids.forEach(i=>$(i).value=defs[i]);calc()});
-calc();
+setTab(trade);
 }
 </script>
 </body>
